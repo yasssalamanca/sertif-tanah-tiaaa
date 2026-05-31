@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sertifikat Hak Milik - Tiana</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Times+New+Roman:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #2a1f0e;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255, 255, 255, 0.01) 2px, rgba(255, 255, 255, 0.01) 4px);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      font-family: 'Crimson Text', 'Times New Roman', serif;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .cert-outer {
+      background: #f5f0e3;
+      border: 3px solid #8b6914;
+      box-shadow:
+        0 0 0 6px #f5f0e3,
+        0 0 0 9px #8b6914,
+        0 0 0 12px #c9a227,
+        0 0 40px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Batik watermark background */
+    .cert-outer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 50% 50%, rgba(139, 105, 20, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .watermark-garuda {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 320px;
+      color: rgba(139, 105, 20, 0.055);
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .cert-inner {
+      position: relative;
+      z-index: 1;
+      padding: 30px 40px 36px;
+    }
+
+    /* ===== COVER / SAMPUL ===== */
+    .cover {
+      background: linear-gradient(135deg, #2c5f2e 0%, #1a3d1b 40%, #0f2810 100%);
+      color: #f5ead0;
+      padding: 0;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 4px solid #c9a227;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(255, 255, 255, 0.03) 28px, rgba(255, 255, 255, 0.03) 29px),
+        repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(255, 255, 255, 0.03) 28px, rgba(255, 255, 255, 0.03) 29px);
+      pointer-events: none;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      border: 1.5px solid rgba(201, 162, 39, 0.4);
+      pointer-events: none;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 30px 40px;
+    }
+
+    .republic-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #c9a227;
+      margin-bottom: 8px;
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+    }
+
+    .big-title {
+      font-size: 42px;
+      font-weight: 700;
+      color: #f5ead0;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      margin-bottom: 4px;
+      font-family: 'Crimson Text', serif;
+    }
+
+    .sub-title {
+      font-size: 16px;
+      color: #c9a227;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .cover-divider {
+      width: 200px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #c9a227, transparent);
+      margin: 12px auto;
+    }
+
+    .cert-type-label {
+      font-size: 22px;
+      letter-spacing: 4px;
+      color: #f5ead0;
+      text-transform: uppercase;
+      font-weight: 600;
+      border: 1.5px solid rgba(201, 162, 39, 0.6);
+      padding: 8px 28px;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .cert-hak {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #b8d4b0;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* ===== HEADER BPN ===== */
+    .bpn-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 16px;
+      border-bottom: 2px solid #8b6914;
+      margin-bottom: 20px;
+    }
+
+    .bpn-logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-circle {
+      width: 70px;
+      height: 70px;
+      border: 2.5px solid #8b6914;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a3d1b;
+      flex-shrink: 0;
+    }
+
+    .logo-circle svg {
+      width: 50px;
+      height: 50px;
+    }
+
+    .bpn-text-info {
+      text-align: left;
+    }
+
+    .bpn-name {
+      font-size: 8.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #4a3010;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .bpn-full {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .bpn-kantor {
+      font-size: 9px;
+      color: #6b5020;
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    .cert-number-area {
+      text-align: right;
+    }
+
+    .cert-number-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8b6914;
+      display: block;
+    }
+
+    .cert-number {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1a1a;
+      display: block;
+      letter-spacing: 1px;
+    }
+
+    .cert-number-sub {
+      font-size: 9px;
+      color: #8b6914;
+      font-style: italic;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      text-align: center;
+      margin: 4px 0 18px;
+    }
+
+    .section-title-text {
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #4a3010;
+      font-weight: 700;
+      border-top: 1px solid #c9a227;
+      border-bottom: 1px solid #c9a227;
+      padding: 5px 0;
+      display: inline-block;
+      padding: 5px 30px;
+    }
+
+    /* ===== DATA TABLE ===== */
+    .data-section {
+      margin-bottom: 20px;
+    }
+
+    .data-block-title {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8b6914;
+      border-bottom: 0.5px solid #c9a227;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .data-row {
+      display: flex;
+      margin-bottom: 8px;
+      align-items: baseline;
+      font-size: 13.5px;
+    }
+
+    .data-label {
+      color: #5a4010;
+      min-width: 200px;
+      font-weight: 400;
+    }
+
+    .data-colon {
+      margin: 0 12px;
+      color: #8b6914;
+    }
+
+    .data-value {
+      color: #1a1a1a;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .data-value.highlight {
+      color: #1a3d1b;
+      font-size: 16px;
+    }
+
+    /* ===== TWO COLUMN ===== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    /* ===== PETA BIDANG ===== */
+    .peta-area {
+      border: 1.5px solid #8b6914;
+      padding: 14px;
+      text-align: center;
+      background: #faf6ec;
+    }
+
+    .peta-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8b6914;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .peta-svg-wrap {
+      display: inline-block;
+      border: 1px solid #8b6914;
+      padding: 6px;
+      background: #f0ede0;
+    }
+
+    /* ===== FOOTER / SIGNATURE ===== */
+    .signature-section {
+      margin-top: 24px;
+      border-top: 1.5px solid #8b6914;
+      padding-top: 20px;
+    }
+
+    .sig-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .sig-left {
+      max-width: 300px;
+      font-size: 12px;
+      color: #4a3010;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .sig-right {
+      text-align: center;
+    }
+
+    .sig-place-date {
+      font-size: 13px;
+      color: #1a1a1a;
+      margin-bottom: 60px;
+    }
+
+    .sig-title {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #4a3010;
+      font-weight: 700;
+      border-top: 1.5px solid #1a1a1a;
+      padding-top: 6px;
+    }
+
+    .sig-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-top: 3px;
+    }
+
+    .sig-nip {
+      font-size: 10px;
+      color: #6b5020;
+      margin-top: 2px;
+    }
+
+    /* ===== STEMPEL ===== */
+    .stempel-wrap {
+      position: absolute;
+      right: 90px;
+      bottom: 160px;
+      opacity: 0.82;
+      transform: rotate(-8deg);
+    }
+
+    /* ===== BARCODE FAKE ===== */
+    .barcode-area {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 0.5px dashed #c9a227;
+    }
+
+    .barcode-box {
+      display: flex;
+      gap: 1.5px;
+      align-items: flex-end;
+    }
+
+    .barcode-box span {
+      display: inline-block;
+      background: #1a1a1a;
+      width: 2px;
+    }
+
+    .footer-note {
+      font-size: 9px;
+      color: #8b6914;
+      font-style: italic;
+      text-align: center;
+      flex: 1;
+      line-height: 1.5;
+    }
+
+    .cert-id-code {
+      font-size: 9px;
+      color: #8b6914;
+      letter-spacing: 1px;
+      text-align: right;
+    }
+
+    /* ===== ORNAMEN SUDUT ===== */
+    .corner {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+    }
+
+    .corner.tl {
+      top: 8px;
+      left: 8px;
+      border-top: 3px solid #8b6914;
+      border-left: 3px solid #8b6914;
+    }
+
+    .corner.tr {
+      top: 8px;
+      right: 8px;
+      border-top: 3px solid #8b6914;
+      border-right: 3px solid #8b6914;
+    }
+
+    .corner.bl {
+      bottom: 8px;
+      left: 8px;
+      border-bottom: 3px solid #8b6914;
+      border-left: 3px solid #8b6914;
+    }
+
+    .corner.br {
+      bottom: 8px;
+      right: 8px;
+      border-bottom: 3px solid #8b6914;
+      border-right: 3px solid #8b6914;
+    }
+
+    /* ===== SPECIAL NOTE ===== */
+    .special-note {
+      background: #1a3d1b;
+      color: #c8e6c9;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-style: italic;
+      border-top: 2px solid #c9a227;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== PRINT / LOVE NOTE ===== */
+    .love-ribbon {
+      background: linear-gradient(135deg, #8b1a1a, #c0392b);
+      color: #fff5e0;
+      text-align: center;
+      padding: 12px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .cert-outer {
+        box-shadow: none;
+      }
+    }
+
+    /* ===== RESPONSIVE MOBILE ===== */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px 8px;
+        align-items: flex-start;
+      }
+
+      .cert-outer {
+        box-shadow:
+          0 0 0 3px #f5f0e3,
+          0 0 0 5px #8b6914,
+          0 0 0 7px #c9a227,
+          0 0 20px rgba(0, 0, 0, 0.6);
+      }
+
+      .corner {
+        width: 22px;
+        height: 22px;
+      }
+
+      .corner.tl {
+        top: 5px;
+        left: 5px;
+        border-width: 2px;
+      }
+
+      .corner.tr {
+        top: 5px;
+        right: 5px;
+        border-width: 2px;
+      }
+
+      .corner.bl {
+        bottom: 5px;
+        left: 5px;
+        border-width: 2px;
+      }
+
+      .corner.br {
+        bottom: 5px;
+        right: 5px;
+        border-width: 2px;
+      }
+
+      .watermark-garuda {
+        font-size: 160px;
+      }
+
+      /* Cover */
+      .cover {
+        min-height: 200px;
+      }
+
+      .cover-content {
+        padding: 22px 20px;
+      }
+
+      .republic-title {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+
+      .big-title {
+        font-size: 28px;
+      }
+
+      .sub-title {
+        font-size: 12px;
+        letter-spacing: 3px;
+      }
+
+      .cert-type-label {
+        font-size: 15px;
+        letter-spacing: 2px;
+        padding: 6px 16px;
+      }
+
+      .cert-hak {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .cover-divider {
+        width: 130px;
+      }
+
+      /* Inner padding */
+      .cert-inner {
+        padding: 16px 14px 20px;
+      }
+
+      /* BPN Header — stack jadi 2 baris di HP */
+      .bpn-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .logo-circle {
+        width: 52px;
+        height: 52px;
+      }
+
+      .logo-circle svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      .bpn-name {
+        font-size: 7.5px;
+      }
+
+      .bpn-full {
+        font-size: 10px;
+      }
+
+      .bpn-kantor {
+        font-size: 8px;
+      }
+
+      .cert-number-area {
+        text-align: left;
+        width: 100%;
+        border-top: 0.5px solid #c9a227;
+        padding-top: 8px;
+      }
+
+      .cert-number {
+        font-size: 13px;
+      }
+
+      .cert-number-label {
+        font-size: 8px;
+      }
+
+      .cert-number-sub {
+        font-size: 8px;
+      }
+
+      /* Section title */
+      .section-title-text {
+        font-size: 10px;
+        letter-spacing: 2px;
+        padding: 4px 14px;
+      }
+
+      /* Data rows — stack label & value */
+      .data-row {
+        flex-direction: column;
+        gap: 2px;
+        font-size: 12px;
+        margin-bottom: 10px;
+        border-bottom: 0.5px dashed rgba(139, 105, 20, 0.2);
+        padding-bottom: 8px;
+      }
+
+      .data-label {
+        min-width: unset;
+        font-size: 10px;
+        color: #8b6914;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .data-colon {
+        display: none;
+      }
+
+      .data-value {
+        font-size: 13px;
+      }
+
+      .data-value.highlight {
+        font-size: 15px;
+      }
+
+      /* Two column → single column */
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      /* Peta bidang — scale down */
+      .peta-svg-wrap svg {
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+      }
+
+      /* Signature section */
+      .sig-flex {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .sig-left {
+        max-width: 100%;
+        font-size: 11px;
+      }
+
+      .sig-right {
+        width: 100%;
+      }
+
+      .sig-place-date {
+        margin-bottom: 48px;
+        font-size: 12px;
+      }
+
+      .sig-title {
+        font-size: 10px;
+      }
+
+      .sig-name {
+        font-size: 12px;
+      }
+
+      /* Stempel — reposition untuk mobile */
+      .stempel-wrap {
+        position: relative;
+        right: unset;
+        bottom: unset;
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -70px;
+        transform: rotate(-8deg);
+      }
+
+      .stempel-wrap svg {
+        width: 72px;
+        height: 72px;
+      }
+
+      /* Barcode area — wrap ke kolom */
+      .barcode-area {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .barcode-box {
+        justify-content: center;
+      }
+
+      .footer-note {
+        font-size: 8.5px;
+      }
+
+      .cert-id-code {
+        text-align: center;
+      }
+
+      /* Special note & ribbon */
+      .special-note {
+        font-size: 11px;
+        padding: 10px 12px;
+      }
+
+      .love-ribbon {
+        font-size: 10px;
+        letter-spacing: 1px;
+        padding: 10px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .big-title {
+        font-size: 24px;
+      }
+
+      .cert-type-label {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        padding: 5px 12px;
+      }
+
+      .cert-inner {
+        padding: 12px 10px 16px;
+      }
+
+      .cert-number {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-wrap">
+    <div class="cert-outer">
+
+      <!-- Corner ornaments -->
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <!-- Garuda watermark -->
+      <div class="watermark-garuda">🦅</div>
+
+      <!-- COVER HIJAU -->
+      <div class="cover">
+        <div class="cover-content">
+          <div class="republic-title">Republik Indonesia</div>
+          <div class="big-title">SERTIFIKAT</div>
+          <div class="sub-title">Hak Milik</div>
+          <div class="cover-divider"></div>
+          <div class="cert-type-label">HAK MILIK</div>
+          <div class="cert-hak">Bukti Kepemilikan Tanah Sah &amp; Resmi</div>
+        </div>
+      </div>
+
+      <div class="cert-inner">
+
+        <!-- BPN HEADER -->
+        <div class="bpn-header">
+          <div class="bpn-logo-area">
+            <div class="logo-circle">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Simplified Garuda/BPN style emblem -->
+                <circle cx="40" cy="40" r="36" fill="#1a3d1b" stroke="#c9a227" stroke-width="2" />
+                <text x="40" y="30" text-anchor="middle" fill="#c9a227" font-size="22" font-family="serif"
+                  font-weight="bold">BPN</text>
+                <text x="40" y="48" text-anchor="middle" fill="#b8d4b0" font-size="8"
+                  font-family="sans-serif">INDONESIA</text>
+                <path d="M16 55 Q40 65 64 55" stroke="#c9a227" stroke-width="1.5" fill="none" />
+              </svg>
+            </div>
+            <div class="bpn-text-info">
+              <div class="bpn-name">Kementerian Agraria dan Tata Ruang /</div>
+              <div class="bpn-full">Badan Pertanahan Nasional</div>
+              <div class="bpn-name" style="margin-top:2px;">REPUBLIK INDONESIA</div>
+              <div class="bpn-kantor">Kantor Pertanahan Kota Bandung — Jawa Barat</div>
+            </div>
+          </div>
+          <div class="cert-number-area">
+            <span class="cert-number-label">Nomor Sertifikat</span>
+            <span class="cert-number">HM-32.73.14.01.2-0891</span>
+            <span class="cert-number-sub">Provinsi Jawa Barat · Kota Bandung</span>
+          </div>
+        </div>
+
+        <!-- SECTION TITLE -->
+        <div class="section-title">
+          <span class="section-title-text">Surat Tanda Bukti Hak</span>
+        </div>
+
+        <!-- DATA PEMEGANG HAK -->
+        <div class="data-section">
+          <div class="data-block-title">I. Pemegang Hak</div>
+          <div class="data-row">
+            <span class="data-label">Nama Pemegang Hak</span>
+            <span class="data-colon">:</span>
+            <span class="data-value highlight">tiaaaa</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Tempat / Tanggal Lahir</span>
+            <span class="data-colon">:</span>
+            <span class="data-value">Bandung, 06 April 2008</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Nomor Identitas (NIK)</span>
+            <span class="data-colon">:</span>
+            <span class="data-value">327412345678 — TIANA — RESMI</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Kewarganegaraan</span>
+            <span class="data-colon">:</span>
+            <span class="data-value">Warga Negara Indonesia</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Alamat</span>
+            <span class="data-colon">:</span>
+            <span class="data-value">sebenernya.. di hati ak si</span>
+          </div>
+        </div>
+
+        <!-- TWO COLUMN: Data Tanah + Peta -->
+        <div class="two-col">
+
+          <!-- DATA TANAH -->
+          <div>
+            <div class="data-block-title">II. Data Fisik Tanah</div>
+            <div class="data-row">
+              <span class="data-label">Jenis Hak</span>
+              <span class="data-colon">:</span>
+              <span class="data-value">Hak Milik</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Nomor Hak</span>
+              <span class="data-colon">:</span>
+              <span class="data-value">HM / 0001</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Luas Tanah</span>
+              <span class="data-colon">:</span>
+              <span class="data-value highlight">100 m²</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Nomor Identifikasi Bidang</span>
+              <span class="data-colon">:</span>
+              <span class="data-value">32.73.14.01.2.08910</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Lokasi / Desa</span>
+              <span class="data-colon">:</span>
+              <span class="data-value">Kel. Kuntit, Kec. Semangka MBG</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Kota / Kabupaten</span>
+              <span class="data-colon">:</span>
+              <span class="data-value">Kota Bandung</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Provinsi</span>
+              <span class="data-colon">:</span>
+              <span class="data-value">Jawa Barat</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Nomor Surat Ukur</span>
+              <span class="data-colon">:</span>
+              <span class="data-value">00215/Kutes/2025</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Tanggal Surat Ukur</span>
+              <span class="data-colon">:</span>
+              <span class="data-value">14 Februari 2025</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Tanggal Penerbitan</span>
+              <span class="data-colon">:</span>
+              <span class="data-value">2025</span>
+            </div>
+          </div>
+
+          <!-- PETA BIDANG -->
+          <div>
+            <div class="data-block-title">Peta Bidang Tanah</div>
+            <div class="peta-area">
+              <div class="peta-label">Gambar Situasi / Denah</div>
+              <div class="peta-svg-wrap">
+                <svg width="180" height="170" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="180" height="170" fill="#e8e0c8" />
+
+                  <!-- Grid lines -->
+                  <g stroke="#c9b87a" stroke-width="0.5" opacity="0.5">
+                    <line x1="0" y1="20" x2="180" y2="20" />
+                    <line x1="0" y1="40" x2="180" y2="40" />
+                    <line x1="0" y1="60" x2="180" y2="60" />
+                    <line x1="0" y1="80" x2="180" y2="80" />
+                    <line x1="0" y1="100" x2="180" y2="100" />
+                    <line x1="0" y1="120" x2="180" y2="120" />
+                    <line x1="0" y1="140" x2="180" y2="140" />
+                    <line x1="20" y1="0" x2="20" y2="170" />
+                    <line x1="40" y1="0" x2="40" y2="170" />
+                    <line x1="60" y1="0" x2="60" y2="170" />
+                    <line x1="80" y1="0" x2="80" y2="170" />
+                    <line x1="100" y1="0" x2="100" y2="170" />
+                    <line x1="120" y1="0" x2="120" y2="170" />
+                    <line x1="140" y1="0" x2="140" y2="170" />
+                    <line x1="160" y1="0" x2="160" y2="170" />
+                  </g>
+
+                  <!-- Jalan -->
+                  <rect x="0" y="0" width="180" height="16" fill="#d4c896" opacity="0.7" />
+                  <text x="90" y="11" text-anchor="middle" font-size="7" fill="#6b5020" font-family="sans-serif"
+                    font-weight="bold">JALAN KUTES</text>
+
+                  <!-- Bidang tanah utama -->
+                  <rect x="45" y="28" width="90" height="90" fill="#a8c8a0" stroke="#1a3d1b" stroke-width="2.5" />
+
+                  <!-- Hatch fill -->
+                  <defs>
+                    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"
+                      patternTransform="rotate(45)">
+                      <line x1="0" y1="0" x2="0" y2="6" stroke="#1a3d1b" stroke-width="0.5" opacity="0.3" />
+                    </pattern>
+                  </defs>
+                  <rect x="45" y="28" width="90" height="90" fill="url(#hatch)" />
+
+                  <!-- Label bidang -->
+                  <text x="90" y="68" text-anchor="middle" font-size="9" fill="#0f2810" font-family="sans-serif"
+                    font-weight="bold">HM 891</text>
+                  <text x="90" y="80" text-anchor="middle" font-size="8" fill="#0f2810" font-family="sans-serif">100
+                    m²</text>
+                  <text x="90" y="92" text-anchor="middle" font-size="7" fill="#1a3d1b" font-family="sans-serif"
+                    font-style="italic">TIANA</text>
+
+                  <!-- Dimensi -->
+                  <!-- Top dimension -->
+                  <line x1="45" y1="22" x2="135" y2="22" stroke="#8b6914" stroke-width="1" />
+                  <line x1="45" y1="19" x2="45" y2="25" stroke="#8b6914" stroke-width="1" />
+                  <line x1="135" y1="19" x2="135" y2="25" stroke="#8b6914" stroke-width="1" />
+                  <text x="90" y="20" text-anchor="middle" font-size="7" fill="#8b6914" font-family="sans-serif">10
+                    m</text>
+
+                  <!-- Left dimension -->
+                  <line x1="39" y1="28" x2="39" y2="118" stroke="#8b6914" stroke-width="1" />
+                  <line x1="36" y1="28" x2="42" y2="28" stroke="#8b6914" stroke-width="1" />
+                  <line x1="36" y1="118" x2="42" y2="118" stroke="#8b6914" stroke-width="1" />
+                  <text x="34" y="75" text-anchor="middle" font-size="7" fill="#8b6914" font-family="sans-serif"
+                    transform="rotate(-90, 34, 75)">10 m</text>
+
+                  <!-- Kompas -->
+                  <g transform="translate(155, 140)">
+                    <circle cx="0" cy="0" r="14" fill="#f5f0e3" stroke="#8b6914" stroke-width="1" />
+                    <polygon points="0,-11 -3,0 0,3 3,0" fill="#1a3d1b" />
+                    <polygon points="0,11 -3,0 0,-3 3,0" fill="#c9b87a" />
+                    <text x="0" y="-4" text-anchor="middle" font-size="6" fill="white" font-family="sans-serif"
+                      font-weight="bold">U</text>
+                  </g>
+
+                  <!-- Skala -->
+                  <text x="8" y="163" font-size="6" fill="#4a3010" font-family="sans-serif">Skala 1:200</text>
+
+                  <!-- Batas tetangga labels -->
+                  <text x="90" y="134" text-anchor="middle" font-size="6" fill="#6b5020" font-family="sans-serif">Batas
+                    Selatan</text>
+                  <text x="157" y="73" text-anchor="middle" font-size="6" fill="#6b5020" font-family="sans-serif"
+                    transform="rotate(90,157,73)">Batas Timur</text>
+                </svg>
+              </div>
+              <div style="font-size:8.5px; color:#6b5020; margin-top:6px; font-style:italic;">
+                NIM: 32.73.14.01.2.08910
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- DATA YURIDIS -->
+        <div class="data-section" style="margin-top:4px;">
+          <div class="data-block-title">III. Data Yuridis</div>
+          <div class="two-col" style="gap:16px;">
+            <div>
+              <div class="data-row">
+                <span class="data-label">Dasar Perolehan Hak</span>
+                <span class="data-colon">:</span>
+                <span class="data-value">Pemberian dari Ilyas Arifin Putra</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Jangka Waktu</span>
+                <span class="data-colon">:</span>
+                <span class="data-value">Tidak Terbatas (Hak Milik Penuh)</span>
+              </div>
+            </div>
+            <div>
+              <div class="data-row">
+                <span class="data-label">Beban Tanggungan</span>
+                <span class="data-colon">:</span>
+                <span class="data-value">Nihil / Bebas dari Beban</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Catatan</span>
+                <span class="data-colon">:</span>
+                <span class="data-value" style="font-style:italic; color:#1a3d1b;">"Untuk Tiana, dengan sepenuh
+                  hati"</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIGNATURE -->
+        <div class="signature-section" style="position:relative;">
+          <div class="sig-flex">
+            <div class="sig-left">
+              Sertifikat ini merupakan tanda bukti hak yang kuat atas tanah dimaksud, diterbitkan sesuai
+              ketentuan Peraturan Pemerintah Nomor 24 Tahun 1997 tentang Pendaftaran Tanah. <br><br>
+              Dikeluarkan oleh Kantor Pertanahan Kota Bandung, berdasarkan kuasa penuh cinta dan kasih sayang.
+            </div>
+            <div class="sig-right">
+              <div class="sig-place-date">Bandung, 31 Mei 2026</div>
+              <div class="sig-title">Kepala Kantor Pertanahan<br>Kota Bandung</div>
+              <div class="sig-name">Ilyas Arifin Putra</div>
+              <div class="sig-nip">NIP: LOVEEE-2025-∞</div>
+            </div>
+          </div>
+
+          <!-- STEMPEL -->
+          <div class="stempel-wrap">
+            <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" opacity="0.7">
+              <circle cx="45" cy="45" r="42" fill="none" stroke="#1a3d1b" stroke-width="2.5" />
+              <circle cx="45" cy="45" r="37" fill="none" stroke="#1a3d1b" stroke-width="1" />
+              <text x="45" y="28" text-anchor="middle" font-size="6.5" fill="#1a3d1b" font-family="sans-serif"
+                font-weight="bold" letter-spacing="1">KANTOR PERTANAHAN</text>
+              <text x="45" y="40" text-anchor="middle" font-size="7.5" fill="#1a3d1b" font-family="sans-serif"
+                font-weight="bold">BPN</text>
+              <text x="45" y="52" text-anchor="middle" font-size="6" fill="#1a3d1b" font-family="sans-serif"
+                font-weight="bold">KOTA BANDUNG</text>
+              <text x="45" y="63" text-anchor="middle" font-size="5.5" fill="#1a3d1b" font-family="sans-serif">JAWA
+                BARAT</text>
+              <path d="M18 70 Q45 78 72 70" stroke="#1a3d1b" stroke-width="1" fill="none" />
+              <text x="45" y="76" text-anchor="middle" font-size="5" fill="#1a3d1b" font-family="sans-serif">REPUBLIK
+                INDONESIA</text>
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- BARCODE AREA -->
+        <div class="barcode-area">
+          <div>
+            <div class="barcode-box" id="barcode"></div>
+          </div>
+          <div class="footer-note">
+            Sertifikat ini diterbitkan sebagai bukti hak yang sah dan autentik.<br>
+            Scan barcode untuk verifikasi keaslian dokumen secara elektronik.
+          </div>
+          <div class="cert-id-code">
+            ART-KTN-BDG<br>
+            2025-HM-0891<br>
+            ✓ Terverifikasi
+          </div>
+        </div>
+
+      </div><!-- end cert-inner -->
+
+      <!-- SPECIAL NOTE -->
+      <div class="special-note">
+        ✦ Dipersembahkan dengan sepenuh hati — "semoga lelahmu berkurangg yaa, tiaaa" ✦
+      </div>
+
+      <div class="love-ribbon">
+        Dari : Ilyas Arifin Putra &nbsp;·&nbsp; Untuk : Tiana &nbsp;·&nbsp; WITH LOVEEEEE &nbsp;
+      </div>
+
+    </div><!-- end cert-outer -->
+  </div><!-- end page-wrap -->
+
+  <script>
+    // Generate fake barcode
+    const bc = document.getElementById('barcode');
+    const heights = [18, 12, 20, 14, 18, 10, 22, 14, 16, 20, 12, 18, 14, 22, 10, 18, 16, 14, 20, 12, 18, 22, 14, 16, 10, 20, 18, 12, 14, 22, 16, 18, 10, 20, 14, 18, 12, 22, 16, 14, 20, 18, 10, 14, 22, 16, 12, 18, 20, 14];
+    heights.forEach(h => {
+      const s = document.createElement('span');
+      s.style.height = h + 'px';
+      bc.appendChild(s);
+    });
+  </script>
+
+</body>
+
+</html>
